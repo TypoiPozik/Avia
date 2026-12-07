@@ -151,10 +151,7 @@
       inset 0 0 25px rgba(0,0,0,.28),
       0 26px 44px rgba(20,24,30,.18);
     overflow: hidden;
-    animation: eyeFloat 5.4s ease-in-out infinite;
   }
-
-  .eye:last-child{ animation-delay: -2.6s; }
 
   .iris{
     position: absolute;
@@ -192,11 +189,6 @@
     border-radius: 50%;
     background: #ffffff;
     transform: rotate(-35deg);
-  }
-
-  @keyframes eyeFloat{
-    0%,100%{ transform: translateY(0); }
-    50%{ transform: translateY(-12px); }
   }
 
   .copy{
@@ -915,30 +907,27 @@
   var pointer = { x: window.innerWidth / 2, y: window.innerHeight * 0.35 };
   var hasPointer = false;
 
-  var nextTickAt = performance.now() + 5000 + Math.random() * 4000; /* 5–9 c */
+  var nextTickAt = performance.now() + 7000 + Math.random() * 4000; /* 7–11 c */
   var tickActive = false;
   var tickQueue = [];
 
   function scheduleNextTick() {
-    nextTickAt = performance.now() + 5000 + Math.random() * 4000;
+    nextTickAt = performance.now() + 7000 + Math.random() * 4000;
   }
 
-  /* Очередь перебежек: влево до упора — замри — вправо до упора — ... */
+  /* Тягучая серия скольжений: влево до упора — короткая пауза — вправо — ... */
   function buildTickQueue(now) {
     var seq = [];
+    var total = 2500 + Math.random() * 1000;      /* 2.5–3.5 c */
+    var swing = 520 + Math.random() * 180;        /* движение + пауза на краю */
     var t = now;
-    var dashes = 2 + Math.floor(Math.random() * 2); /* 2–3 перебежки */
     var dir = Math.random() > 0.5 ? -1 : 1;
-    for (var i = 0; i < dashes * 2; i++) {
-      var hold = 130 + Math.random() * 110;
-      seq.push({
-        x: dir * MAX_X * (0.92 + Math.random() * 0.08),
-        y: (Math.random() - 0.5) * 16,
-        until: t + hold
-      });
-      t += hold;
+    while (t + swing < now + total) {
+      seq.push({ x: dir * MAX_X, until: t + swing });
+      t += swing;
       dir = -dir;
     }
+    seq.push({ x: dir * MAX_X, until: now + total });
     return seq;
   }
 
@@ -982,10 +971,9 @@
 
       if (tickActive) {
         while (tickQueue.length > 1 && now >= tickQueue[0].until) tickQueue.shift();
-        var step = tickQueue[0];
-        tx = step.x;
-        ty = step.y;
-        ease = 0.34; /* резкая, но плавная перебежка */
+        tx = tickQueue[0].x;
+        ty = 0;                 /* строго по горизонтали, без дёрганий */
+        ease = 0.13;            /* тревожное тягучее скольжение */
       } else {
         var rect = eyes[i].getBoundingClientRect();
         var cx = rect.left + rect.width / 2;
