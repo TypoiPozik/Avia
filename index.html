@@ -1,8 +1,467 @@
 <!DOCTYPE html>
-<html>
-<head><meta charset="UTF-8"><title>Avia</title></head>
-<body style="font-family: sans-serif; text-align: center; padding-top: 20%;">
-  <h1>Avia</h1>
-  <p>Все, что вокруг тебя, лишь воздух</p>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVIA — Air 2027 &amp; FE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #16181a;
+    --ink-soft: rgba(22,24,26,.55);
+    --paper: #ffffff;
+    --radius: 14px;
+    --shadow-soft: 0 18px 50px rgba(20,24,30,.10), 0 4px 14px rgba(20,24,30,.06);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html, body{ height:100%; }
+
+  body{
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background: #eef1f4;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background-image: url('images/bg-wave.png');
+    background-size: cover;
+    background-position: center;
+    background-color: #e9edf1;
+    overflow: hidden;
+  }
+
+  /* ---------- TOP CAPSULE NAV ---------- */
+  .topbar{
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 12px 22px;
+    background: rgba(255,255,255,.62);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.65);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    white-space: nowrap;
+  }
+
+  .brand{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    letter-spacing: .22em;
+    font-size: 14px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .brand svg{ display:block; }
+
+  .nav{
+    display: flex;
+    align-items: center;
+    gap: 26px;
+  }
+
+  .nav a{
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color .25s ease;
+  }
+
+  .nav a:hover{ color: var(--ink); }
+
+  /* ---------- EYES ---------- */
+  .eyes{
+    position: absolute;
+    top: 17%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    display: flex;
+    gap: 34px;
+    pointer-events: none;
+  }
+
+  .eye{
+    width: 74px;
+    height: 74px;
+    filter: drop-shadow(0 10px 18px rgba(20,24,30,.12));
+    animation: eyeFloat 5.2s ease-in-out infinite;
+  }
+
+  .eye:last-child{ animation-delay: -2.4s; }
+
+  @keyframes eyeFloat{
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(-7px); }
+  }
+
+  /* ---------- PHONES ---------- */
+  .stage{
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(16px, 4vw, 64px);
+    padding-top: 6vh;
+  }
+
+  .phone{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: hover-float 6s ease-in-out infinite;
+    transition: transform .5s cubic-bezier(.22,1,.36,1);
+  }
+
+  .phone--fe{ animation-delay: -3s; }
+
+  .phone img{
+    width: clamp(180px, 21vw, 300px);
+    height: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+    filter:
+      drop-shadow(0 30px 34px rgba(20,24,30,.16))
+      drop-shadow(0 10px 12px rgba(20,24,30,.10));
+    transition: transform .5s cubic-bezier(.22,1,.36,1);
+  }
+
+  .phone:hover{ transform: translateY(-10px); }
+  .phone:hover img{ transform: scale(1.045); }
+
+  @keyframes hover-float{
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(-12px); }
+  }
+
+  .phone .tag{
+    margin-top: 26px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- BOTTOM-LEFT TEXT BLOCK ---------- */
+  .copy{
+    position: absolute;
+    left: 5vw;
+    bottom: 7vh;
+    z-index: 50;
+    max-width: 520px;
+  }
+
+  .copy .kicker{
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+
+  .copy h1{
+    font-family: 'Playfair Display', 'Lora', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(34px, 4.6vw, 64px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 30px;
+  }
+
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 26px;
+    background: rgba(255,255,255,.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(22,24,26,.14);
+    border-radius: 999px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgba(20,24,30,.08);
+    transition: background .3s ease, border-color .3s ease, box-shadow .3s ease, gap .3s ease;
+  }
+
+  .btn .arrow{
+    display: inline-block;
+    transition: transform .3s ease;
+  }
+
+  .btn:hover{
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+    box-shadow: 0 14px 30px rgba(20,24,30,.22);
+    gap: 18px;
+  }
+
+  .btn:hover .arrow{ transform: translateX(2px); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 768px){
+    .topbar{
+      top: 14px;
+      gap: 18px;
+      padding: 10px 16px;
+      max-width: calc(100vw - 24px);
+    }
+
+    .brand{ font-size: 12px; letter-spacing: .16em; }
+
+    .nav{ gap: 14px; }
+    .nav a{ font-size: 11px; letter-spacing: .04em; }
+
+    .eyes{
+      top: 13%;
+      gap: 20px;
+    }
+    .eye{ width: 52px; height: 52px; }
+
+    .stage{
+      gap: 12px;
+      padding-top: 14vh;
+    }
+    .phone img{ width: clamp(130px, 36vw, 190px); }
+    .phone .tag{ margin-top: 14px; font-size: 9px; letter-spacing: .22em; }
+
+    .copy{
+      left: 6vw;
+      right: 6vw;
+      bottom: 4.5vh;
+      max-width: none;
+    }
+    .copy .kicker{ font-size: 9px; margin-bottom: 10px; }
+    .copy h1{
+      font-size: clamp(26px, 8vw, 36px);
+      margin-bottom: 18px;
+    }
+    .btn{ padding: 11px 20px; font-size: 10px; letter-spacing: .2em; }
+  }
+
+  @media (max-width: 380px){
+    .eye{ width: 44px; height: 44px; }
+    .phone img{ width: 34vw; }
+  }
+</style>
+</head>
+<body>
+
+<main class="hero">
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AVIA">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 18h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 8.6 4.2 4.2 0 0 0 7 18Z"/>
+      </svg>
+      AVIA
+    </a>
+    <nav class="nav">
+      <a href="#phones">Phones</a>
+      <a href="#philosophy">Philosophy</a>
+      <a href="#archive">Archive</a>
+    </nav>
+  </header>
+
+  <div class="eyes" aria-hidden="true">
+    <svg class="eye" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="40" fill="#ffffff" stroke="rgba(22,24,26,.28)" stroke-width="1.5"/>
+      <circle class="pupil" cx="50" cy="50" r="11" fill="#101214"/>
+      <circle class="glint" cx="46.5" cy="46.5" r="3" fill="#ffffff" opacity=".9"/>
+    </svg>
+    <svg class="eye" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="40" fill="#ffffff" stroke="rgba(22,24,26,.28)" stroke-width="1.5"/>
+      <circle class="pupil" cx="50" cy="50" r="11" fill="#101214"/>
+      <circle class="glint" cx="46.5" cy="46.5" r="3" fill="#ffffff" opacity=".9"/>
+    </svg>
+  </div>
+
+  <section class="stage" id="phones">
+    <figure class="phone phone--air">
+      <img src="images/avia-air.png" alt="Avia Air Base" draggable="false">
+      <figcaption class="tag">Avia Air Base</figcaption>
+    </figure>
+    <figure class="phone phone--fe">
+      <img src="images/avia-fe.png" alt="Avia FE" draggable="false">
+      <figcaption class="tag">Avia FE</figcaption>
+    </figure>
+  </section>
+
+  <div class="copy">
+    <p class="kicker">Avia Air 2027 &amp; FE</p>
+    <h1>Все, что вокруг тебя, лишь&nbsp;воздух</h1>
+    <a class="btn" href="#discover">Discover <span class="arrow">&gt;</span></a>
+  </div>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var eyes = document.querySelectorAll('.eye');
+  var pupils = [];
+  var glints = [];
+
+  eyes.forEach(function (eye) {
+    pupils.push(eye.querySelector('.pupil'));
+    glints.push(eye.querySelector('.glint'));
+  });
+
+  var MAX_OFFSET = 17;          /* px внутри viewBox 100x100 */
+  var pointer = { x: window.innerWidth / 2, y: window.innerHeight * 0.2 };
+  var hasPointer = false;
+
+  /* Состояние «нервного тика» */
+  var tick = {
+    active: false,
+    until: 0,
+    nextSwitch: 0,
+    dir: 1
+  };
+
+  function scheduleNextTick() {
+    return performance.now() + 6000 + Math.random() * 5000; /* 6–11 c */
+  }
+  var nextTickAt = scheduleNextTick();
+
+  function startTick(now) {
+    tick.active = true;
+    tick.until = now + 1500;
+    tick.nextSwitch = 0;
+  }
+
+  function endTick(now) {
+    tick.active = false;
+    nextTickAt = scheduleNextTick();
+  }
+
+  window.addEventListener('mousemove', function (e) {
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    hasPointer = true;
+  }, { passive: true });
+
+  window.addEventListener('touchstart', function (e) {
+    var t = e.touches[0];
+    if (!t) return;
+    pointer.x = t.clientX;
+    pointer.y = t.clientY;
+    hasPointer = true;
+  }, { passive: true });
+
+  window.addEventListener('touchmove', function (e) {
+    var t = e.touches[0];
+    if (!t) return;
+    pointer.x = t.clientX;
+    pointer.y = t.clientY;
+  }, { passive: true });
+
+  function tickTargets(now) {
+    if (now >= tick.nextSwitch) {
+      tick.dir = Math.random() > 0.5 ? 1 : -1;
+      tick.nextSwitch = now + 70 + Math.random() * 110;
+    }
+    return {
+      dx: tick.dir * MAX_OFFSET * (0.75 + Math.random() * 0.25),
+      dy: (Math.random() - 0.5) * 6
+    };
+  }
+
+  var current = eyes.length ? Array.from({ length: eyes.length }, function () { return { x: 0, y: 0 }; }) : [];
+
+  function frame(now) {
+    var targetDx, targetDy;
+
+    if (tick.active) {
+      if (now >= tick.until) {
+        endTick(now);
+        targetDx = 0;
+        targetDy = 0;
+      } else {
+        var t = tickTargets(now);
+        targetDx = t.dx;
+        targetDy = t.dy;
+      }
+    } else {
+      if (now >= nextTickAt) startTick(now);
+      targetDx = 0;
+      targetDy = 0;
+    }
+
+    pupils.forEach(function (pupil, i) {
+      var rect = eyes[i].getBoundingClientRect();
+      var cx = rect.left + rect.width / 2;
+      var cy = rect.top + rect.height / 2;
+
+      var tx, ty;
+
+      if (tick.active && now < tick.until) {
+        tx = 50 + targetDx;
+        ty = 50 + targetDy;
+      } else {
+        var dx = pointer.x - cx;
+        var dy = pointer.y - cy;
+        var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+        tx = 50 + (dx / dist) * MAX_OFFSET;
+        ty = 50 + (dy / dist) * MAX_OFFSET;
+        if (!hasPointer) {
+          tx = 50;
+          ty = 50;
+        }
+      }
+
+      /* lerp — плавное следование */
+      current[i].x += (tx - current[i].x) * 0.09;
+      current[i].y += (ty - current[i].y) * 0.09;
+
+      pupil.setAttribute('cx', current[i].x.toFixed(2));
+      pupil.setAttribute('cy', current[i].y.toFixed(2));
+
+      glints[i].setAttribute('cx', (current[i].x - 3.5).toFixed(2));
+      glints[i].setAttribute('cy', (current[i].y - 3.5).toFixed(2));
+    });
+
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+})();
+</script>
+
 </body>
 </html>
