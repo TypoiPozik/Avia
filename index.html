@@ -128,6 +128,7 @@
     background-color: #e9edf1;
   }
 
+  /* ---------- NOTO-STYLE EYES ---------- */
   .eyes{
     position: absolute;
     top: 50%;
@@ -135,18 +136,63 @@
     transform: translate(-50%, -56%);
     display: flex;
     align-items: center;
-    gap: clamp(20px, 4vw, 56px);
+    gap: 24px;
     pointer-events: none;
   }
 
   .eye{
-    height: clamp(180px, 36vh, 320px);
-    width: auto;
-    filter: drop-shadow(0 30px 44px rgba(20,24,30,.16));
+    position: relative;
+    width: 150px;
+    height: 240px;
+    background: #ffffff;
+    border: 2px solid #b5b5b5;
+    border-radius: 50%;
+    box-shadow:
+      inset 0 0 25px rgba(0,0,0,.28),
+      0 26px 44px rgba(20,24,30,.18);
+    overflow: hidden;
     animation: eyeFloat 5.4s ease-in-out infinite;
   }
 
   .eye:last-child{ animation-delay: -2.6s; }
+
+  .iris{
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 82px;
+    height: 82px;
+    margin: -41px 0 0 -41px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 74%, #c98a18 0%, #b57710 36%, #6b3a05 72%, #4a2500 100%);
+    border: 2px solid #3b1d00;
+    box-shadow:
+      inset 0 -6px 10px rgba(255,255,255,.14),
+      inset 0 8px 12px rgba(0,0,0,.35);
+    will-change: transform;
+  }
+
+  .pupil{
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 50px;
+    height: 50px;
+    margin: -25px 0 0 -25px;
+    border-radius: 50%;
+    background: #120900;
+  }
+
+  .glint{
+    position: absolute;
+    left: 7px;
+    top: 7px;
+    width: 20px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffffff;
+    transform: rotate(-35deg);
+  }
 
   @keyframes eyeFloat{
     0%,100%{ transform: translateY(0); }
@@ -571,7 +617,7 @@
     .nav{ gap: 14px; }
     .nav button{ font-size: 11px; letter-spacing: .04em; }
 
-    .eyes{ gap: 18px; transform: translate(-50%, -58%); }
+    .eyes{ transform: translate(-50%, -58%) scale(.6); }
 
     .copy{
       left: 6vw;
@@ -601,7 +647,7 @@
   }
 
   @media (max-width: 380px){
-    .eye{ height: 180px; }
+    .eyes{ transform: translate(-50%, -58%) scale(.5); }
     .nav{ gap: 10px; }
   }
 </style>
@@ -625,38 +671,18 @@
 <!-- ==================== HOME ==================== -->
 <main class="page page--home active" id="page-home">
   <div class="eyes" aria-hidden="true">
-    <svg class="eye" viewBox="0 0 200 300">
-      <defs>
-        <radialGradient id="sclera-a" cx="50%" cy="40%" r="72%">
-          <stop offset="0%" stop-color="#ffffff"/>
-          <stop offset="62%" stop-color="#fbfbfb"/>
-          <stop offset="88%" stop-color="#ececec"/>
-          <stop offset="100%" stop-color="#dddddd"/>
-        </radialGradient>
-      </defs>
-      <ellipse cx="100" cy="150" rx="88" ry="138" fill="url(#sclera-a)" stroke="#b0b0b0" stroke-width="2.5"/>
-      <ellipse cx="100" cy="150" rx="79" ry="128" fill="none" stroke="rgba(0,0,0,.045)" stroke-width="7"/>
-      <g class="pupil">
-        <ellipse cx="0" cy="0" rx="30" ry="47" fill="#1a1a1a"/>
-        <circle cx="-10" cy="-17" r="8" fill="#ffffff"/>
-      </g>
-    </svg>
-    <svg class="eye" viewBox="0 0 200 300">
-      <defs>
-        <radialGradient id="sclera-b" cx="50%" cy="40%" r="72%">
-          <stop offset="0%" stop-color="#ffffff"/>
-          <stop offset="62%" stop-color="#fbfbfb"/>
-          <stop offset="88%" stop-color="#ececec"/>
-          <stop offset="100%" stop-color="#dddddd"/>
-        </radialGradient>
-      </defs>
-      <ellipse cx="100" cy="150" rx="88" ry="138" fill="url(#sclera-b)" stroke="#b0b0b0" stroke-width="2.5"/>
-      <ellipse cx="100" cy="150" rx="79" ry="128" fill="none" stroke="rgba(0,0,0,.045)" stroke-width="7"/>
-      <g class="pupil">
-        <ellipse cx="0" cy="0" rx="30" ry="47" fill="#1a1a1a"/>
-        <circle cx="-10" cy="-17" r="8" fill="#ffffff"/>
-      </g>
-    </svg>
+    <div class="eye">
+      <div class="iris">
+        <div class="pupil"></div>
+        <div class="glint"></div>
+      </div>
+    </div>
+    <div class="eye">
+      <div class="iris">
+        <div class="pupil"></div>
+        <div class="glint"></div>
+      </div>
+    </div>
   </div>
 
   <div class="copy">
@@ -877,23 +903,43 @@
     if (e.key === 'Escape') closeModal();
   });
 
-  /* ================= EYES ================= */
+  /* ================= EYES (Noto-style) ================= */
   var eyes = document.querySelectorAll('.eye');
-  var pupils = Array.prototype.map.call(eyes, function (eye) {
-    return eye.querySelector('.pupil');
+  var irises = Array.prototype.map.call(eyes, function (eye) {
+    return eye.querySelector('.iris');
   });
 
-  var MAX_X = 42;   /* px в координатах viewBox 200x300 */
-  var MAX_Y = 66;
+  var MAX_X = 30;   /* предел смещения радужки по X, px */
+  var MAX_Y = 72;   /* предел смещения радужки по Y, px */
 
   var pointer = { x: window.innerWidth / 2, y: window.innerHeight * 0.35 };
   var hasPointer = false;
 
-  var tickState = { active: false, until: 0, nextSwitch: 0, dir: 1 };
-  var nextTickAt = performance.now() + 6000 + Math.random() * 4000; /* 6–10 c */
+  var nextTickAt = performance.now() + 5000 + Math.random() * 4000; /* 5–9 c */
+  var tickActive = false;
+  var tickQueue = [];
 
   function scheduleNextTick() {
-    nextTickAt = performance.now() + 6000 + Math.random() * 4000;
+    nextTickAt = performance.now() + 5000 + Math.random() * 4000;
+  }
+
+  /* Очередь перебежек: влево до упора — замри — вправо до упора — ... */
+  function buildTickQueue(now) {
+    var seq = [];
+    var t = now;
+    var dashes = 2 + Math.floor(Math.random() * 2); /* 2–3 перебежки */
+    var dir = Math.random() > 0.5 ? -1 : 1;
+    for (var i = 0; i < dashes * 2; i++) {
+      var hold = 130 + Math.random() * 110;
+      seq.push({
+        x: dir * MAX_X * (0.92 + Math.random() * 0.08),
+        y: (Math.random() - 0.5) * 16,
+        until: t + hold
+      });
+      t += hold;
+      dir = -dir;
+    }
+    return seq;
   }
 
   window.addEventListener('mousemove', function (e) {
@@ -917,39 +963,29 @@
     pointer.y = t.clientY;
   }, { passive: true });
 
-  var current = pupils.map(function () { return { x: 0, y: 0 }; });
+  var current = irises.map(function () { return { x: 0, y: 0 }; });
 
   function frame(now) {
-    var tickTargets = null;
-
-    if (!tickState.active && now >= nextTickAt) {
-      tickState.active = true;
-      tickState.until = now + 1500;
-      tickState.nextSwitch = 0;
+    if (!tickActive && now >= nextTickAt) {
+      tickActive = true;
+      tickQueue = buildTickQueue(now);
     }
 
-    if (tickState.active) {
-      if (now >= tickState.until) {
-        tickState.active = false;
-        scheduleNextTick();
-      } else {
-        if (now >= tickState.nextSwitch) {
-          tickState.dir = Math.random() > 0.5 ? 1 : -1;
-          tickState.nextSwitch = now + 60 + Math.random() * 110;
-        }
-        tickTargets = {
-          dx: tickState.dir * MAX_X * (0.85 + Math.random() * 0.15),
-          dy: (Math.random() - 0.5) * 10
-        };
-      }
+    if (tickActive && now >= tickQueue[tickQueue.length - 1].until) {
+      tickActive = false;
+      tickQueue = [];
+      scheduleNextTick();
     }
 
-    pupils.forEach(function (pupil, i) {
-      var tx, ty;
+    irises.forEach(function (iris, i) {
+      var tx, ty, ease;
 
-      if (tickTargets) {
-        tx = tickTargets.dx;
-        ty = tickTargets.dy;
+      if (tickActive) {
+        while (tickQueue.length > 1 && now >= tickQueue[0].until) tickQueue.shift();
+        var step = tickQueue[0];
+        tx = step.x;
+        ty = step.y;
+        ease = 0.34; /* резкая, но плавная перебежка */
       } else {
         var rect = eyes[i].getBoundingClientRect();
         var cx = rect.left + rect.width / 2;
@@ -957,19 +993,19 @@
         var dx = pointer.x - cx;
         var dy = pointer.y - cy;
         var dist = Math.sqrt(dx * dx + dy * dy) || 1;
-        var k = Math.min(1, dist / 260);
+        var k = Math.min(1, dist / 240);
         tx = (dx / dist) * MAX_X * k;
         ty = (dy / dist) * MAX_Y * k;
         if (!hasPointer) { tx = 0; ty = 0; }
+        ease = 0.08;
       }
 
-      /* lerp — плавное следование (быстрее во время тика) */
-      var ease = tickState.active ? 0.32 : 0.08;
+      /* lerp — плавное следование */
       current[i].x += (tx - current[i].x) * ease;
       current[i].y += (ty - current[i].y) * ease;
 
-      pupil.setAttribute('transform',
-        'translate(' + (100 + current[i].x).toFixed(2) + ' ' + (150 + current[i].y).toFixed(2) + ')');
+      iris.style.transform =
+        'translate(' + current[i].x.toFixed(2) + 'px, ' + current[i].y.toFixed(2) + 'px)';
     });
 
     requestAnimationFrame(frame);
