@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AVIA — Air 2027 &amp; FE</title>
+<title>AVIA — Все, что вокруг тебя, лишь воздух</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink: #16181a;
     --ink-soft: rgba(22,24,26,.55);
-    --paper: #ffffff;
+    --paper: #f4f4f4;
     --radius: 14px;
     --shadow-soft: 0 18px 50px rgba(20,24,30,.10), 0 4px 14px rgba(20,24,30,.06);
   }
@@ -23,34 +23,39 @@
   body{
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     color: var(--ink);
-    background: #eef1f4;
+    background: var(--paper);
     overflow: hidden;
     -webkit-font-smoothing: antialiased;
   }
 
-  /* ---------- HERO ---------- */
-  .hero{
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    background-image: url('images/bg-wave.png');
-    background-size: cover;
-    background-position: center;
-    background-color: #e9edf1;
+  /* ================= PAGES (TABS) ================= */
+  .page{
+    position: fixed;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px);
+    transition: opacity .45s ease, transform .45s ease, visibility 0s linear .45s;
     overflow: hidden;
   }
 
-  /* ---------- TOP CAPSULE NAV ---------- */
+  .page.active{
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity .45s ease, transform .45s ease, visibility 0s;
+  }
+
+  /* ================= TOP CAPSULE NAV ================= */
   .topbar{
-    position: absolute;
+    position: fixed;
     top: 22px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 40;
+    z-index: 100;
     display: flex;
     align-items: center;
-    gap: 40px;
+    gap: 34px;
     padding: 12px 22px;
     background: rgba(255,255,255,.62);
     backdrop-filter: blur(12px);
@@ -70,111 +75,90 @@
     font-size: 14px;
     color: var(--ink);
     text-decoration: none;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
   }
 
-  .brand svg{ display:block; }
+  .brand svg{ display:block; color: var(--ink); }
 
   .nav{
     display: flex;
     align-items: center;
-    gap: 26px;
+    gap: 22px;
   }
 
-  .nav a{
+  .nav button{
+    font-family: inherit;
     font-size: 13px;
     font-weight: 500;
     letter-spacing: .06em;
     color: var(--ink-soft);
-    text-decoration: none;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 4px 0;
+    position: relative;
     transition: color .25s ease;
   }
 
-  .nav a:hover{ color: var(--ink); }
+  .nav button::after{
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: -2px;
+    height: 2px;
+    background: var(--ink);
+    border-radius: 2px;
+    transition: right .3s cubic-bezier(.22,1,.36,1);
+  }
 
-  /* ---------- EYES ---------- */
+  .nav button:hover{ color: var(--ink); }
+
+  .nav button.active{ color: var(--ink); }
+  .nav button.active::after{ right: 0; }
+
+  /* ================= HOME (HERO) ================= */
+  .page--home{
+    background-image: url('images/bg-wave.png');
+    background-size: cover;
+    background-position: center;
+    background-color: #e9edf1;
+  }
+
   .eyes{
     position: absolute;
-    top: 17%;
+    top: 50%;
     left: 50%;
-    transform: translateX(-50%);
-    z-index: 30;
+    transform: translate(-50%, -56%);
     display: flex;
-    gap: 34px;
+    align-items: center;
+    gap: clamp(20px, 4vw, 56px);
     pointer-events: none;
   }
 
   .eye{
-    width: 74px;
-    height: 74px;
-    filter: drop-shadow(0 10px 18px rgba(20,24,30,.12));
-    animation: eyeFloat 5.2s ease-in-out infinite;
+    height: clamp(180px, 36vh, 320px);
+    width: auto;
+    filter: drop-shadow(0 30px 44px rgba(20,24,30,.16));
+    animation: eyeFloat 5.4s ease-in-out infinite;
   }
 
-  .eye:last-child{ animation-delay: -2.4s; }
+  .eye:last-child{ animation-delay: -2.6s; }
 
   @keyframes eyeFloat{
-    0%,100%{ transform: translateY(0); }
-    50%{ transform: translateY(-7px); }
-  }
-
-  /* ---------- PHONES ---------- */
-  .stage{
-    position: absolute;
-    inset: 0;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(16px, 4vw, 64px);
-    padding-top: 6vh;
-  }
-
-  .phone{
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    animation: hover-float 6s ease-in-out infinite;
-    transition: transform .5s cubic-bezier(.22,1,.36,1);
-  }
-
-  .phone--fe{ animation-delay: -3s; }
-
-  .phone img{
-    width: clamp(180px, 21vw, 300px);
-    height: auto;
-    user-select: none;
-    -webkit-user-drag: none;
-    filter:
-      drop-shadow(0 30px 34px rgba(20,24,30,.16))
-      drop-shadow(0 10px 12px rgba(20,24,30,.10));
-    transition: transform .5s cubic-bezier(.22,1,.36,1);
-  }
-
-  .phone:hover{ transform: translateY(-10px); }
-  .phone:hover img{ transform: scale(1.045); }
-
-  @keyframes hover-float{
     0%,100%{ transform: translateY(0); }
     50%{ transform: translateY(-12px); }
   }
 
-  .phone .tag{
-    margin-top: 26px;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: .28em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-  }
-
-  /* ---------- BOTTOM-LEFT TEXT BLOCK ---------- */
   .copy{
     position: absolute;
     left: 5vw;
     bottom: 7vh;
-    z-index: 50;
-    max-width: 520px;
+    z-index: 20;
+    max-width: 560px;
   }
 
   .copy .kicker{
@@ -189,19 +173,19 @@
   .copy h1{
     font-family: 'Playfair Display', 'Lora', Georgia, serif;
     font-weight: 600;
-    font-size: clamp(34px, 4.6vw, 64px);
+    font-size: clamp(34px, 4.8vw, 66px);
     line-height: 1.08;
     letter-spacing: -0.01em;
     color: var(--ink);
     margin-bottom: 30px;
   }
 
-  .btn{
+  .btn-white{
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    padding: 14px 26px;
-    background: rgba(255,255,255,.72);
+    padding: 15px 28px;
+    background: rgba(255,255,255,.85);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgba(22,24,26,.14);
@@ -209,20 +193,17 @@
     font-family: 'Inter', sans-serif;
     font-size: 12px;
     font-weight: 600;
-    letter-spacing: .24em;
+    letter-spacing: .22em;
     text-transform: uppercase;
     color: var(--ink);
-    text-decoration: none;
+    cursor: pointer;
     box-shadow: 0 8px 22px rgba(20,24,30,.08);
     transition: background .3s ease, border-color .3s ease, box-shadow .3s ease, gap .3s ease;
   }
 
-  .btn .arrow{
-    display: inline-block;
-    transition: transform .3s ease;
-  }
+  .btn-white .arrow{ display:inline-block; transition: transform .3s ease; }
 
-  .btn:hover{
+  .btn-white:hover{
     background: var(--ink);
     border-color: var(--ink);
     color: #fff;
@@ -230,34 +211,367 @@
     gap: 18px;
   }
 
-  .btn:hover .arrow{ transform: translateX(2px); }
+  .btn-white:hover .arrow{ transform: translateX(3px); }
 
-  /* ---------- RESPONSIVE ---------- */
+  /* ================= PHONES ================= */
+  .page--phones{ background: var(--paper); }
+
+  .shop{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 110px 20px 24px;
+  }
+
+  .model-switch{
+    display: flex;
+    gap: 8px;
+    background: rgba(255,255,255,.8);
+    border: 1px solid rgba(22,24,26,.1);
+    border-radius: 999px;
+    padding: 5px;
+    box-shadow: 0 6px 18px rgba(20,24,30,.06);
+  }
+
+  .model-switch button{
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    padding: 10px 22px;
+    cursor: pointer;
+    transition: background .3s ease, color .3s ease;
+  }
+
+  .model-switch button.active{
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .showcase{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    width: 100%;
+  }
+
+  .showcase img{
+    height: clamp(220px, 38vh, 420px);
+    width: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+    filter:
+      drop-shadow(0 34px 38px rgba(20,24,30,.16))
+      drop-shadow(0 10px 12px rgba(20,24,30,.10));
+    animation: hover-float 6s ease-in-out infinite;
+    transition: opacity .3s ease;
+  }
+
+  .showcase img.swapping{ opacity: 0; }
+
+  .showcase .model-name{
+    margin-top: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  @keyframes hover-float{
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(-12px); }
+  }
+
+  /* ---------- CONFIG CARD ---------- */
+  .config{
+    width: min(680px, 100%);
+    background: #fff;
+    border: 1px solid rgba(22,24,26,.08);
+    border-radius: 20px;
+    box-shadow: var(--shadow-soft);
+    padding: 24px 26px 22px;
+  }
+
+  .config-head{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .config-head h2{
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .config-head .price{
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    white-space: nowrap;
+  }
+
+  .option-row{ margin-bottom: 16px; }
+
+  .option-label{
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+  }
+
+  .swatches{ display: flex; gap: 10px; }
+
+  .swatch{
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    outline: 1px solid rgba(22,24,26,.16);
+    outline-offset: 3px;
+    cursor: pointer;
+    transition: outline-color .25s ease, transform .25s ease;
+  }
+
+  .swatch:hover{ transform: scale(1.08); }
+
+  .swatch.active{ outline: 2px solid var(--ink); }
+
+  .swatch-name{
+    display: inline-block;
+    margin-left: 12px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    vertical-align: middle;
+  }
+
+  .segmented{ display: flex; gap: 8px; }
+
+  .segmented button{
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    color: var(--ink-soft);
+    background: #f4f4f4;
+    border: 1px solid rgba(22,24,26,.1);
+    border-radius: 10px;
+    padding: 10px 18px;
+    cursor: pointer;
+    transition: background .25s ease, color .25s ease, border-color .25s ease;
+  }
+
+  .segmented button.active{
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  .specs{
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: .04em;
+    margin-bottom: 18px;
+  }
+
+  .specs span{ color: var(--ink); font-weight: 500; }
+
+  .btn-dark{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 17px 24px;
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: #fff;
+    cursor: pointer;
+    transition: background .3s ease, box-shadow .3s ease, gap .3s ease;
+  }
+
+  .btn-dark:hover{
+    background: #000;
+    box-shadow: 0 14px 30px rgba(20,24,30,.25);
+    gap: 18px;
+  }
+
+  /* ================= PHILOSOPHY ================= */
+  .page--philosophy{
+    background: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .philosophy{
+    max-width: 640px;
+    padding: 120px 28px 60px;
+    text-align: left;
+  }
+
+  .philosophy .kicker{
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+  }
+
+  .philosophy h2{
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(30px, 4vw, 52px);
+    line-height: 1.12;
+    margin-bottom: 26px;
+  }
+
+  .philosophy p{
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+
+  /* ================= MODAL ================= */
+  .modal{
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility 0s linear .3s;
+  }
+
+  .modal.open{
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .3s ease, visibility 0s;
+  }
+
+  .modal-backdrop{
+    position: absolute;
+    inset: 0;
+    background: rgba(20,24,30,.35);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .modal-card{
+    position: relative;
+    width: min(420px, 100%);
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: 0 30px 80px rgba(20,24,30,.3);
+    padding: 40px 34px 30px;
+    text-align: center;
+    transform: translateY(16px) scale(.98);
+    transition: transform .35s cubic-bezier(.22,1,.36,1);
+  }
+
+  .modal.open .modal-card{ transform: translateY(0) scale(1); }
+
+  .modal-card .cloud{
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f4f4f4;
+    color: var(--ink);
+  }
+
+  .modal-card h3{
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  .modal-card p{
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+
+  .modal-summary{
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    background: #f4f4f4;
+    border-radius: 999px;
+    padding: 10px 16px;
+    margin-bottom: 22px;
+  }
+
+  .modal-close{
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--ink);
+    border: 0;
+    border-radius: 12px;
+    padding: 15px 30px;
+    cursor: pointer;
+    width: 100%;
+    transition: background .3s ease;
+  }
+
+  .modal-close:hover{ background: #000; }
+
+  /* ================= RESPONSIVE ================= */
   @media (max-width: 768px){
     .topbar{
-      top: 14px;
-      gap: 18px;
+      top: 12px;
+      gap: 16px;
       padding: 10px 16px;
-      max-width: calc(100vw - 24px);
+      max-width: calc(100vw - 20px);
     }
 
     .brand{ font-size: 12px; letter-spacing: .16em; }
+    .brand svg{ width: 17px; height: 17px; }
 
     .nav{ gap: 14px; }
-    .nav a{ font-size: 11px; letter-spacing: .04em; }
+    .nav button{ font-size: 11px; letter-spacing: .04em; }
 
-    .eyes{
-      top: 13%;
-      gap: 20px;
-    }
-    .eye{ width: 52px; height: 52px; }
-
-    .stage{
-      gap: 12px;
-      padding-top: 14vh;
-    }
-    .phone img{ width: clamp(130px, 36vw, 190px); }
-    .phone .tag{ margin-top: 14px; font-size: 9px; letter-spacing: .22em; }
+    .eyes{ gap: 18px; transform: translate(-50%, -58%); }
 
     .copy{
       left: 6vw;
@@ -266,108 +580,320 @@
       max-width: none;
     }
     .copy .kicker{ font-size: 9px; margin-bottom: 10px; }
-    .copy h1{
-      font-size: clamp(26px, 8vw, 36px);
-      margin-bottom: 18px;
-    }
-    .btn{ padding: 11px 20px; font-size: 10px; letter-spacing: .2em; }
+    .copy h1{ font-size: clamp(26px, 8vw, 36px); margin-bottom: 18px; }
+    .btn-white{ padding: 12px 20px; font-size: 10px; letter-spacing: .18em; }
+
+    .shop{ padding: 96px 14px 14px; }
+    .model-switch button{ padding: 9px 14px; font-size: 10px; letter-spacing: .1em; }
+    .showcase img{ height: clamp(180px, 26vh, 260px); }
+    .showcase .model-name{ margin-top: 12px; font-size: 9px; letter-spacing: .24em; }
+
+    .config{ padding: 18px 18px 16px; border-radius: 16px; }
+    .config-head h2{ font-size: 19px; }
+    .config-head .price{ font-size: 13px; }
+    .option-row{ margin-bottom: 12px; }
+    .swatch{ width: 28px; height: 28px; }
+    .segmented button{ padding: 9px 14px; }
+    .specs{ font-size: 11px; margin-bottom: 14px; }
+    .btn-dark{ padding: 14px 18px; font-size: 10px; letter-spacing: .18em; }
+
+    .philosophy{ padding: 110px 24px 40px; }
   }
 
   @media (max-width: 380px){
-    .eye{ width: 44px; height: 44px; }
-    .phone img{ width: 34vw; }
+    .eye{ height: 180px; }
+    .nav{ gap: 10px; }
   }
 </style>
 </head>
 <body>
 
-<main class="hero">
-
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="AVIA">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M7 18h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 8.6 4.2 4.2 0 0 0 7 18Z"/>
-      </svg>
-      AVIA
-    </a>
-    <nav class="nav">
-      <a href="#phones">Phones</a>
-      <a href="#philosophy">Philosophy</a>
-      <a href="#archive">Archive</a>
-    </nav>
-  </header>
-
-  <div class="eyes" aria-hidden="true">
-    <svg class="eye" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="40" fill="#ffffff" stroke="rgba(22,24,26,.28)" stroke-width="1.5"/>
-      <circle class="pupil" cx="50" cy="50" r="11" fill="#101214"/>
-      <circle class="glint" cx="46.5" cy="46.5" r="3" fill="#ffffff" opacity=".9"/>
+<header class="topbar">
+  <button class="brand" data-tab="home" aria-label="AVIA — на главную">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M7 18h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 8.6 4.2 4.2 0 0 0 7 18Z"/>
     </svg>
-    <svg class="eye" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="40" fill="#ffffff" stroke="rgba(22,24,26,.28)" stroke-width="1.5"/>
-      <circle class="pupil" cx="50" cy="50" r="11" fill="#101214"/>
-      <circle class="glint" cx="46.5" cy="46.5" r="3" fill="#ffffff" opacity=".9"/>
+    AVIA
+  </button>
+  <nav class="nav">
+    <button data-tab="home" class="active">Главная</button>
+    <button data-tab="phones">Телефоны</button>
+    <button data-tab="philosophy">Философия</button>
+  </nav>
+</header>
+
+<!-- ==================== HOME ==================== -->
+<main class="page page--home active" id="page-home">
+  <div class="eyes" aria-hidden="true">
+    <svg class="eye" viewBox="0 0 200 300">
+      <defs>
+        <radialGradient id="sclera-a" cx="50%" cy="40%" r="72%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="62%" stop-color="#fbfbfb"/>
+          <stop offset="88%" stop-color="#ececec"/>
+          <stop offset="100%" stop-color="#dddddd"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="100" cy="150" rx="88" ry="138" fill="url(#sclera-a)" stroke="#b0b0b0" stroke-width="2.5"/>
+      <ellipse cx="100" cy="150" rx="79" ry="128" fill="none" stroke="rgba(0,0,0,.045)" stroke-width="7"/>
+      <g class="pupil">
+        <ellipse cx="0" cy="0" rx="30" ry="47" fill="#1a1a1a"/>
+        <circle cx="-10" cy="-17" r="8" fill="#ffffff"/>
+      </g>
+    </svg>
+    <svg class="eye" viewBox="0 0 200 300">
+      <defs>
+        <radialGradient id="sclera-b" cx="50%" cy="40%" r="72%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="62%" stop-color="#fbfbfb"/>
+          <stop offset="88%" stop-color="#ececec"/>
+          <stop offset="100%" stop-color="#dddddd"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="100" cy="150" rx="88" ry="138" fill="url(#sclera-b)" stroke="#b0b0b0" stroke-width="2.5"/>
+      <ellipse cx="100" cy="150" rx="79" ry="128" fill="none" stroke="rgba(0,0,0,.045)" stroke-width="7"/>
+      <g class="pupil">
+        <ellipse cx="0" cy="0" rx="30" ry="47" fill="#1a1a1a"/>
+        <circle cx="-10" cy="-17" r="8" fill="#ffffff"/>
+      </g>
     </svg>
   </div>
-
-  <section class="stage" id="phones">
-    <figure class="phone phone--air">
-      <img src="images/avia-air.png" alt="Avia Air Base" draggable="false">
-      <figcaption class="tag">Avia Air Base</figcaption>
-    </figure>
-    <figure class="phone phone--fe">
-      <img src="images/avia-fe.png" alt="Avia FE" draggable="false">
-      <figcaption class="tag">Avia FE</figcaption>
-    </figure>
-  </section>
 
   <div class="copy">
-    <p class="kicker">Avia Air 2027 &amp; FE</p>
+    <p class="kicker">Avia Air 2027</p>
     <h1>Все, что вокруг тебя, лишь&nbsp;воздух</h1>
-    <a class="btn" href="#discover">Discover <span class="arrow">&gt;</span></a>
+    <button class="btn-white" data-tab="phones">Смотреть модели <span class="arrow">&gt;</span></button>
   </div>
-
 </main>
+
+<!-- ==================== PHONES ==================== -->
+<main class="page page--phones" id="page-phones">
+  <div class="shop">
+    <div class="model-switch" role="tablist">
+      <button data-model="air" class="active">Avia Air Base</button>
+      <button data-model="fe">Avia FE</button>
+    </div>
+
+    <div class="showcase">
+      <img id="model-img" src="images/avia-air.png" alt="Avia Air Base" draggable="false">
+      <div class="model-name" id="model-name">Avia Air Base</div>
+    </div>
+
+    <div class="config">
+      <div class="config-head">
+        <h2 id="config-title">Avia Air Base</h2>
+        <div class="price" id="config-price">54 990 ₽</div>
+      </div>
+
+      <div class="option-row">
+        <div class="option-label">Цвет корпуса</div>
+        <div class="swatches" id="swatches"></div>
+      </div>
+
+      <div class="option-row">
+        <div class="option-label">Память</div>
+        <div class="segmented" id="memory"></div>
+      </div>
+
+      <p class="specs"><span>Цельный титан</span> · фирменная оболочка AviaOS · без лишних предустановок</p>
+
+      <button class="btn-dark" id="preorder-btn">Оформить предзаказ</button>
+    </div>
+  </div>
+</main>
+
+<!-- ==================== PHILOSOPHY ==================== -->
+<main class="page page--philosophy" id="page-philosophy">
+  <div class="philosophy">
+    <p class="kicker">Philosophy</p>
+    <h2>Технология должна исчезать, как воздух</h2>
+    <p>Мы делаем устройства, которые не требуют внимания. Никаких лишних элементов, никакого шума — только то, что нужно, и ничего сверх того.</p>
+    <p>Цельный титан, честные материалы и оболочка, которая остаётся незаметной. Технология хороша тогда, когда её не замечаешь.</p>
+  </div>
+</main>
+
+<!-- ==================== MODAL ==================== -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-backdrop" id="modal-backdrop"></div>
+  <div class="modal-card">
+    <div class="cloud">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 18h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 8.6 4.2 4.2 0 0 0 7 18Z"/>
+      </svg>
+    </div>
+    <h3 id="modal-title">Ты в закрытом списке ожидания Avia</h3>
+    <p>Мы сообщим о старте первой партии.</p>
+    <div class="modal-summary" id="modal-summary"></div>
+    <button class="modal-close" id="modal-close">Отлично</button>
+  </div>
+</div>
 
 <script>
 (function () {
   'use strict';
 
-  var eyes = document.querySelectorAll('.eye');
-  var pupils = [];
-  var glints = [];
-
-  eyes.forEach(function (eye) {
-    pupils.push(eye.querySelector('.pupil'));
-    glints.push(eye.querySelector('.glint'));
-  });
-
-  var MAX_OFFSET = 17;          /* px внутри viewBox 100x100 */
-  var pointer = { x: window.innerWidth / 2, y: window.innerHeight * 0.2 };
-  var hasPointer = false;
-
-  /* Состояние «нервного тика» */
-  var tick = {
-    active: false,
-    until: 0,
-    nextSwitch: 0,
-    dir: 1
+  /* ================= TABS ================= */
+  var pages = {
+    home: document.getElementById('page-home'),
+    phones: document.getElementById('page-phones'),
+    philosophy: document.getElementById('page-philosophy')
   };
 
+  var navButtons = document.querySelectorAll('[data-tab]');
+  var currentTab = 'home';
+
+  function goTab(name) {
+    if (!pages[name] || name === currentTab) return;
+    currentTab = name;
+    Object.keys(pages).forEach(function (key) {
+      pages[key].classList.toggle('active', key === name);
+    });
+    navButtons.forEach(function (btn) {
+      btn.classList.toggle('active', btn.dataset.tab === name);
+    });
+  }
+
+  navButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () { goTab(btn.dataset.tab); });
+  });
+
+  /* ================= SHOP ================= */
+  var MODELS = {
+    air: {
+      name: 'Avia Air Base',
+      img: 'images/avia-air.png',
+      colors: [
+        { label: 'Туман',  hex: '#e8e6e1' },
+        { label: 'Тушь',   hex: '#23262a' }
+      ],
+      memory: [
+        { label: '256 GB', price: '54 990 ₽' },
+        { label: '512 GB', price: '62 990 ₽' }
+      ]
+    },
+    fe: {
+      name: 'Avia FE',
+      img: 'images/avia-fe.png',
+      colors: [
+        { label: 'Молоко', hex: '#f2f0eb' },
+        { label: 'Графит', hex: '#3a3d42' }
+      ],
+      memory: [
+        { label: '256 GB', price: '48 990 ₽' },
+        { label: '512 GB', price: '56 990 ₽' }
+      ]
+    }
+  };
+
+  var state = { model: 'air', color: 0, memory: 0 };
+
+  var modelImg = document.getElementById('model-img');
+  var modelName = document.getElementById('model-name');
+  var configTitle = document.getElementById('config-title');
+  var configPrice = document.getElementById('config-price');
+  var swatchesBox = document.getElementById('swatches');
+  var memoryBox = document.getElementById('memory');
+  var modelButtons = document.querySelectorAll('.model-switch button');
+
+  function renderShop() {
+    var m = MODELS[state.model];
+
+    if (modelImg.getAttribute('src') !== m.img) {
+      modelImg.classList.add('swapping');
+      setTimeout(function () {
+        modelImg.src = m.img;
+        modelImg.alt = m.name;
+        modelImg.classList.remove('swapping');
+      }, 200);
+    }
+    modelName.textContent = m.name;
+    configTitle.textContent = m.name;
+    configPrice.textContent = m.memory[state.memory].price;
+
+    swatchesBox.innerHTML = '';
+    m.colors.forEach(function (c, i) {
+      var b = document.createElement('button');
+      b.className = 'swatch' + (i === state.color ? ' active' : '');
+      b.style.background = c.hex;
+      b.setAttribute('aria-label', 'Цвет: ' + c.label);
+      b.addEventListener('click', function () {
+        state.color = i;
+        renderShop();
+      });
+      swatchesBox.appendChild(b);
+    });
+    var nameTag = document.createElement('span');
+    nameTag.className = 'swatch-name';
+    nameTag.textContent = m.colors[state.color].label;
+    swatchesBox.appendChild(nameTag);
+
+    memoryBox.innerHTML = '';
+    m.memory.forEach(function (mem, i) {
+      var b = document.createElement('button');
+      b.className = i === state.memory ? 'active' : '';
+      b.textContent = mem.label;
+      b.addEventListener('click', function () {
+        state.memory = i;
+        renderShop();
+      });
+      memoryBox.appendChild(b);
+    });
+  }
+
+  modelButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (btn.dataset.model === state.model) return;
+      state.model = btn.dataset.model;
+      state.color = 0;
+      state.memory = 0;
+      modelButtons.forEach(function (b) {
+        b.classList.toggle('active', b === btn);
+      });
+      renderShop();
+    });
+  });
+
+  renderShop();
+
+  /* ================= MODAL ================= */
+  var modal = document.getElementById('modal');
+  var modalSummary = document.getElementById('modal-summary');
+
+  function openModal() {
+    var m = MODELS[state.model];
+    modalSummary.textContent =
+      m.name + ' · ' + m.colors[state.color].label + ' · ' + m.memory[state.memory].label;
+    modal.classList.add('open');
+  }
+
+  function closeModal() {
+    modal.classList.remove('open');
+  }
+
+  document.getElementById('preorder-btn').addEventListener('click', openModal);
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.getElementById('modal-backdrop').addEventListener('click', closeModal);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  /* ================= EYES ================= */
+  var eyes = document.querySelectorAll('.eye');
+  var pupils = Array.prototype.map.call(eyes, function (eye) {
+    return eye.querySelector('.pupil');
+  });
+
+  var MAX_X = 42;   /* px в координатах viewBox 200x300 */
+  var MAX_Y = 66;
+
+  var pointer = { x: window.innerWidth / 2, y: window.innerHeight * 0.35 };
+  var hasPointer = false;
+
+  var tickState = { active: false, until: 0, nextSwitch: 0, dir: 1 };
+  var nextTickAt = performance.now() + 6000 + Math.random() * 4000; /* 6–10 c */
+
   function scheduleNextTick() {
-    return performance.now() + 6000 + Math.random() * 5000; /* 6–11 c */
-  }
-  var nextTickAt = scheduleNextTick();
-
-  function startTick(now) {
-    tick.active = true;
-    tick.until = now + 1500;
-    tick.nextSwitch = 0;
-  }
-
-  function endTick(now) {
-    tick.active = false;
-    nextTickAt = scheduleNextTick();
+    nextTickAt = performance.now() + 6000 + Math.random() * 4000;
   }
 
   window.addEventListener('mousemove', function (e) {
@@ -391,69 +917,59 @@
     pointer.y = t.clientY;
   }, { passive: true });
 
-  function tickTargets(now) {
-    if (now >= tick.nextSwitch) {
-      tick.dir = Math.random() > 0.5 ? 1 : -1;
-      tick.nextSwitch = now + 70 + Math.random() * 110;
-    }
-    return {
-      dx: tick.dir * MAX_OFFSET * (0.75 + Math.random() * 0.25),
-      dy: (Math.random() - 0.5) * 6
-    };
-  }
-
-  var current = eyes.length ? Array.from({ length: eyes.length }, function () { return { x: 0, y: 0 }; }) : [];
+  var current = pupils.map(function () { return { x: 0, y: 0 }; });
 
   function frame(now) {
-    var targetDx, targetDy;
+    var tickTargets = null;
 
-    if (tick.active) {
-      if (now >= tick.until) {
-        endTick(now);
-        targetDx = 0;
-        targetDy = 0;
+    if (!tickState.active && now >= nextTickAt) {
+      tickState.active = true;
+      tickState.until = now + 1500;
+      tickState.nextSwitch = 0;
+    }
+
+    if (tickState.active) {
+      if (now >= tickState.until) {
+        tickState.active = false;
+        scheduleNextTick();
       } else {
-        var t = tickTargets(now);
-        targetDx = t.dx;
-        targetDy = t.dy;
+        if (now >= tickState.nextSwitch) {
+          tickState.dir = Math.random() > 0.5 ? 1 : -1;
+          tickState.nextSwitch = now + 60 + Math.random() * 110;
+        }
+        tickTargets = {
+          dx: tickState.dir * MAX_X * (0.85 + Math.random() * 0.15),
+          dy: (Math.random() - 0.5) * 10
+        };
       }
-    } else {
-      if (now >= nextTickAt) startTick(now);
-      targetDx = 0;
-      targetDy = 0;
     }
 
     pupils.forEach(function (pupil, i) {
-      var rect = eyes[i].getBoundingClientRect();
-      var cx = rect.left + rect.width / 2;
-      var cy = rect.top + rect.height / 2;
-
       var tx, ty;
 
-      if (tick.active && now < tick.until) {
-        tx = 50 + targetDx;
-        ty = 50 + targetDy;
+      if (tickTargets) {
+        tx = tickTargets.dx;
+        ty = tickTargets.dy;
       } else {
+        var rect = eyes[i].getBoundingClientRect();
+        var cx = rect.left + rect.width / 2;
+        var cy = rect.top + rect.height / 2;
         var dx = pointer.x - cx;
         var dy = pointer.y - cy;
         var dist = Math.sqrt(dx * dx + dy * dy) || 1;
-        tx = 50 + (dx / dist) * MAX_OFFSET;
-        ty = 50 + (dy / dist) * MAX_OFFSET;
-        if (!hasPointer) {
-          tx = 50;
-          ty = 50;
-        }
+        var k = Math.min(1, dist / 260);
+        tx = (dx / dist) * MAX_X * k;
+        ty = (dy / dist) * MAX_Y * k;
+        if (!hasPointer) { tx = 0; ty = 0; }
       }
 
-      /* lerp — плавное следование */
-      current[i].x += (tx - current[i].x) * 0.09;
-      current[i].y += (ty - current[i].y) * 0.09;
+      /* lerp — плавное следование (быстрее во время тика) */
+      var ease = tickState.active ? 0.32 : 0.08;
+      current[i].x += (tx - current[i].x) * ease;
+      current[i].y += (ty - current[i].y) * ease;
 
-      pupil.setAttribute('cx', current[i].x.toFixed(2));
-      pupil.setAttribute('cy', current[i].y.toFixed(2));
-
-      glints[i].setAttribute('cx', (current[i].x - 3.5).toFixed(2));
-      glints[i].setAttribute('cy', (current[i].y - 3.5).toFixed(2));
+      pupil.setAttribute('transform',
+        'translate(' + (100 + current[i].x).toFixed(2) + ' ' + (150 + current[i].y).toFixed(2) + ')');
     });
 
     requestAnimationFrame(frame);
